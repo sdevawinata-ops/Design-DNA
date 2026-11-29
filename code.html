@@ -1,0 +1,1005 @@
+<!DOCTYPE html><html class="scroll-smooth scroll-pt-24" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>DESIGN DNA — Industrial &amp; Material Design Studio</title>
+<style>
+    @layer base {
+      html, body { 
+        margin: 0; 
+        padding: 0; 
+        background-color: #FCF9F5;
+        color: #1C1C1A;
+        font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #FCF9F5; }
+    ::-webkit-scrollbar-thumb { background: #1230C8; border-radius: 9999px; }
+
+    /* Editorial Hairline Grid & Rules */
+    .grid-border-t { border-top: 1px solid #E5E2DE; }
+    .grid-border-b { border-bottom: 1px solid #E5E2DE; }
+    .grid-border-r { border-right: 1px solid #E5E2DE; }
+    .grid-border-l { border-left: 1px solid #E5E2DE; }
+
+    /* Smooth Scroll-Triggered Reveal Classes */
+    .reveal-elem {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-elem.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+    .delay-500 { transition-delay: 500ms; }
+
+    /* Keyframe Entrances for Hero */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-hero-1 { animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-hero-2 { animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; opacity: 0; }
+    .animate-hero-3 { animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; opacity: 0; }
+    .animate-hero-img { animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; opacity: 0; }
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-tertiary": "#ffffff",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed": "#2a1700",
+          "outline": "#757686",
+          "surface-container-high": "#ebe8e4",
+          "secondary": "#bc0004",
+          "on-error": "#ffffff",
+          "tertiary-fixed": "#ffddb8",
+          "secondary-fixed": "#ffdad5",
+          "inverse-on-surface": "#f3f0ec",
+          "butter-yellow": "#FCD34D",
+          "surface-container-lowest": "#ffffff",
+          "playful-orange": "#F97316",
+          "surface-variant": "#e5e2de",
+          "primary-container": "#1230c8",
+          "grid-hairline": "#E5E2DE",
+          "surface-container-low": "#f8f5f0",
+          "on-tertiary-container": "#fba315",
+          "primary": "#001c98",
+          "surface-tint": "#354cde",
+          "tertiary-fixed-dim": "#ffb95f",
+          "secondary-fixed-dim": "#ffb4a9",
+          "on-primary-fixed": "#000e5f",
+          "on-background": "#1c1c1a",
+          "primary-fixed-dim": "#bbc3ff",
+          "tertiary-container": "#663f00",
+          "on-primary-fixed-variant": "#102fc7",
+          "outline-variant": "#c5c5d7",
+          "on-surface-variant": "#444655",
+          "dusty-pink": "#F472B6",
+          "surface": "#fcf9f5",
+          "on-error-container": "#93000a",
+          "canvas-cream": "#FCF9F6",
+          "on-secondary-container": "#fffbff",
+          "inverse-primary": "#bbc3ff",
+          "surface-dim": "#dcdad6",
+          "on-primary-container": "#a7b1ff",
+          "soft-pink-tint": "#FDF2F8",
+          "surface-container-highest": "#e5e2de",
+          "error-container": "#ffdad6",
+          "inverse-surface": "#31302e",
+          "surface-container": "#f0edea",
+          "primary-fixed": "#dfe0ff",
+          "on-secondary-fixed": "#410000",
+          "secondary-container": "#e2261b",
+          "tertiary": "#482b00",
+          "on-surface": "#1c1c1a",
+          "background": "#fcf9f5",
+          "structural-line": "#1C1C1A",
+          "error": "#ba1a1a",
+          "surface-bright": "#fcf9f5",
+          "on-tertiary-fixed-variant": "#653e00",
+          "on-secondary-fixed-variant": "#930002",
+          "on-secondary": "#ffffff"
+        },
+        borderRadius: {
+          "DEFAULT": "0.125rem",
+          "sm": "0.125rem",
+          "md": "0.25rem",
+          "lg": "0.375rem",
+          "xl": "0.5rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          headline: ["Bricolage Grotesque", "sans-serif"],
+          body: ["Manrope", "sans-serif"],
+          mono: ["Space Mono", "monospace"],
+          display: ["Bricolage Grotesque", "sans-serif"]
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Manrope:wght@300..800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface font-body text-on-surface antialiased selection:bg-secondary-container selection:text-white" style="overflow: hidden;">
+<!-- TOP GALLERY APP BAR -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#FCF9F5]/90 backdrop-blur-md border-b border-[#E5E2DE] transition-all duration-300">
+<div class="h-20 w-full px-6 md:px-12 lg:px-16 flex items-center justify-between">
+<a aria-label="DESIGN DNA Studio Home" class="group flex items-center gap-3.5 focus:outline-none" href="#intro">
+<span class="w-3.5 h-3.5 bg-secondary-container rounded-sm inline-block transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110"></span>
+<span class="font-mono text-xs uppercase tracking-[0.22em] text-on-surface font-bold">Bion&nbsp;<span class="text-primary-container">// STUDIO</span>
+</span>
+</a>
+<div class="flex items-center gap-8 lg:gap-12">
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-9"><a class="nav-link font-headline font-bold text-[13px] uppercase tracking-wider text-secondary-container hover:text-on-surface transition-colors duration-150" href="#intro">INTRODUCTION</a>
+<a class="nav-link font-headline font-semibold text-[13px] uppercase tracking-wider text-on-surface-variant hover:text-primary-container transition-colors duration-150" href="#philosophy">DESIGN DNA</a>
+<a class="nav-link font-headline font-semibold text-[13px] uppercase tracking-wider text-on-surface-variant hover:text-primary-container transition-colors duration-150" href="#principles">PRINCIPLES</a>
+<a class="nav-link font-headline font-semibold text-[13px] uppercase tracking-wider text-on-surface-variant hover:text-primary-container transition-colors duration-150" href="#works">SELECTED WORKS</a>
+<a class="nav-link font-headline font-semibold text-[13px] uppercase tracking-wider text-on-surface-variant hover:text-primary-container transition-colors duration-150" href="#closing">CONTACT</a></nav>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2.5 px-4 py-2 bg-on-surface hover:bg-secondary-container text-white transition-all duration-200 rounded-sm font-mono text-[11px] uppercase tracking-wider shadow-sm" href="#closing">
+<span class="w-1.5 h-1.5 rounded-full bg-butter-yellow animate-pulse"></span>
+<span>CONTACT STUDIO</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]">
+<!-- STICKY SUB-NAV / ARCHIVAL QUICK JUMPS -->
+<div class="sticky top-20 z-40 w-full bg-[#FCF9F5]/95 backdrop-blur-md px-6 md:px-12 lg:px-16 py-3 flex items-center justify-between border-b border-[#E5E2DE] text-xs">
+<div class="flex items-center gap-3 text-[11px] font-mono text-on-surface-variant uppercase tracking-widest">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="hidden sm:inline">MONOGRAPH // VOLUME 01</span>
+<span class="sm:hidden">DNA // 01</span>
+</div>
+<div class="flex items-center gap-5 md:gap-8 font-mono text-[11px] uppercase tracking-wider"><a class="subnav-link hover:text-secondary-container font-semibold transition-colors text-secondary-container font-bold" href="#intro">01. INTRO</a>
+<a class="subnav-link text-on-surface-variant hover:text-secondary-container font-semibold transition-colors" href="#philosophy">02. PHILOSOPHY</a>
+<a class="subnav-link text-on-surface-variant hover:text-secondary-container font-semibold transition-colors" href="#principles">03. PRINCIPLES</a>
+<a class="subnav-link text-on-surface-variant hover:text-secondary-container font-semibold transition-colors" href="#syntax">04. SYNTAX</a>
+<a class="subnav-link text-on-surface-variant hover:text-secondary-container font-semibold transition-colors" href="#works">05. WORKS</a>
+<a class="subnav-link text-on-surface-variant hover:text-secondary-container font-semibold transition-colors" href="#closing">06. CLOSING</a></div>
+</div>
+<!-- SECTION 01: INTRODUCTION (HERO) -->
+<section class="w-full px-6 md:px-12 lg:px-16 pt-12 md:pt-16 pb-24 relative overflow-hidden border-b border-[#E5E2DE]" id="intro">
+<!-- Decorative background ambient glow -->
+<div class="absolute -right-20 -top-20 w-[420px] h-[420px] bg-primary-fixed/30 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start max-w-7xl mx-auto">
+<!-- Left Editorial Typography Column -->
+<div class="lg:col-span-7 flex flex-col justify-between pt-2">
+<div class="animate-hero-1">
+<div class="inline-flex items-center gap-2.5 mb-5 px-3 py-1 bg-surface-container-high/60 border border-[#E5E2DE] rounded-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-mono text-[11px] tracking-[0.22em] text-secondary-container uppercase font-bold">
+              MATERIAL. STRUCTURE. BEHAVIOUR.
+            </span>
+</div>
+<h1 class="font-headline text-[54px] sm:text-[76px] lg:text-[96px] font-extrabold uppercase tracking-tight text-on-surface leading-[0.90]">
+            DESIGN IS IN <br>
+<span class="text-secondary-container relative inline-block">
+              THE MAKING.
+            </span>
+</h1>
+</div>
+<div class="max-w-xl flex flex-col gap-5 pt-8 animate-hero-2">
+<p class="text-xl md:text-2xl text-on-surface leading-relaxed font-normal tracking-tight">
+            I explore material behaviour and construction, turning functional structures into visual elements through repetition, contrast, and controlled irregularity.
+          </p>
+<p class="text-base text-on-surface-variant leading-relaxed font-normal">
+            focus on material potential, the interaction between components, and how the making process can become part of an object's expression.
+          </p>
+</div>
+<!-- Archival Spec Strip -->
+<div class="pt-8 border-t border-[#E5E2DE] mt-10 grid grid-cols-3 gap-4 font-mono text-[11px] text-on-surface-variant animate-hero-3">
+<div>
+<span class="block text-[10px] uppercase tracking-wider text-outline">LOCATION</span>
+<span class="font-bold text-on-surface uppercase">Indonesia</span>
+</div>
+<div>
+<span class="block text-[10px] uppercase tracking-wider text-outline">DISCIPLINE</span>
+<span class="font-bold text-on-surface uppercase">INDUSTRIAL &amp; OBJECT</span>
+</div>
+<div>
+<span class="block text-[10px] uppercase tracking-wider text-outline">YEAR</span>
+<span class="font-bold text-on-surface uppercase">2024 — 2026</span>
+</div>
+</div>
+<!-- Interaction CTAs -->
+<div class="flex flex-wrap items-center gap-4 pt-8 animate-hero-3">
+<a class="px-7 py-4 bg-primary-container hover:bg-secondary-container text-white font-headline text-xs font-bold uppercase tracking-wider rounded-sm transition-all duration-200 inline-flex items-center gap-2.5 shadow-sm hover:shadow-md" href="#works">
+<span>EXPLORE WORKS</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<a class="px-7 py-4 bg-white hover:bg-surface-container-high text-on-surface font-headline text-xs font-bold uppercase tracking-wider rounded-sm transition-colors border border-[#E5E2DE]" href="#philosophy">
+            READ DESIGN DNA
+          </a>
+</div>
+</div>
+<!-- Right Column: Hero Art-Directed Composition (Bión reference framed with museum precision) -->
+<div class="lg:col-span-5 relative flex flex-col animate-hero-img">
+<div class="relative bg-white p-5 rounded-sm border border-[#E5E2DE] shadow-sm group hover:border-secondary-container/50 transition-colors">
+<!-- Bión-Style Editorial Typographic Header floating inside canvas -->
+<div class="absolute top-8 left-8 z-20 flex flex-col pointer-events-none select-none">
+<span class="font-headline text-5xl md:text-6xl text-secondary-container leading-none font-extrabold tracking-tighter drop-shadow-sm">Bión</span>
+<span class="font-mono text-xs tracking-[0.25em] text-on-surface uppercase font-bold mt-1 bg-white/90 backdrop-blur-sm px-2.5 py-0.5 rounded-sm inline-block w-fit border border-[#E5E2DE]">CASUAL</span>
+</div>
+<!-- Hero Image with Kinetic Motion Backdrop & Red Chair -->
+<div class="w-full aspect-[4/5] bg-surface-container-low overflow-hidden rounded-sm relative">
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" data-alt="Editorial monograph product photograph of an industrial minimalist solid vermilion red chair placed center frame on an off-white architectural studio backdrop with blurred kinetic figure in motion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXtmT1wMKaBbrIpHYEduHoBjJdO2TGj5HKWIz6CQFXmGvZ_hhZN-RMH_HmpKMbJLmb2RZ0pPMdJoLG1-AzEdjJ-HWl-jggI27VYm-TxDF1pDO4XD2lpznngimrs75eCffg_5oX4b95T7Y-CRCDAwLSEPaDKRM15QQAdr3r6EYdCzTUotXuPoPZbFuHYaYnKPaOGET-H6Hkysapxb3ViH2akCwh0s-bczUuwucWXgudfrx7vjFleA">
+<!-- Corner Annotation Badge -->
+<div class="absolute bottom-4 right-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-sm border border-[#E5E2DE] flex items-center gap-2 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-mono text-[10px] text-on-surface uppercase tracking-widest font-bold">Kazuola Collection</span>
+</div>
+</div>
+<!-- Caption & Archival Micro Details -->
+<div class="mt-4 pt-3.5 border-t border-[#E5E2DE] flex items-center justify-between text-on-surface-variant font-mono text-[11px]">
+
+<span class="text-outline uppercase">STUDIO Collection</span>
+</div>
+</div>
+<!-- Playful Indicator -->
+<div class="mt-4 flex items-center justify-between text-on-surface-variant text-xs px-1">
+<span class="font-mono text-[11px] text-outline uppercase"><br></span>
+<div class="flex items-center gap-2 font-mono text-[11px]">
+<span class="uppercase tracking-wider">SCROLL TO DISCOVER</span>
+<span class="material-symbols-outlined text-[15px] text-primary-container animate-bounce">arrow_downward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 02: DESIGN DNA OVERVIEW & CORE BELIEFS -->
+<section class="w-full bg-surface-container-low px-6 md:px-12 lg:px-16 py-24 flex flex-col gap-16 border-b border-[#E5E2DE]" id="philosophy">
+<div class="max-w-7xl mx-auto w-full flex flex-col gap-16">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[#E5E2DE] pb-8 reveal-elem is-visible">
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-mono text-xs uppercase tracking-[0.18em] text-on-surface-variant font-bold">Design PHILOSOPHY</span>
+</div>
+<h2 class="font-headline text-4xl sm:text-5xl lg:text-6xl text-on-surface font-extrabold uppercase tracking-tight leading-none mt-1">
+            HOW I THINK ABOUT DESIGN.
+          </h2>
+<p class="font-headline text-xl text-secondary-container font-bold tracking-tight mt-1">
+            Design Philosophy
+          </p>
+</div>
+<p class="font-body text-base text-on-surface-variant max-w-md leading-relaxed">
+          A methodology rooted in structural honesty, material limits, and kinetic dialogue between component and assembly.
+        </p>
+</div>
+<!-- 4 Core Beliefs Editorial Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Belief 01 -->
+<div class="bg-white p-7 rounded-sm border-t-4 border-secondary-container border-x border-b border-[#E5E2DE] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6 group hover:-translate-y-1 reveal-elem delay-100 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs text-secondary-container font-bold tracking-wider">01 // REVELATION</span>
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+</div>
+<h3 class="font-headline text-2xl text-on-surface uppercase font-bold leading-tight group-hover:text-secondary-container transition-colors">
+              Reveal a Material’s Hidden Potential
+            </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              Design should challenge conventional perceptions of materials by exploring their possibilities beyond familiar applications. Every material holds unique characteristics, limitations, and behaviours that can become opportunities for new forms and functions.
+            </p>
+</div>
+
+</div>
+<!-- Belief 02 -->
+<div class="bg-white p-7 rounded-sm border-t-4 border-primary-container border-x border-b border-[#E5E2DE] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6 group hover:-translate-y-1 reveal-elem delay-200 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs text-primary-container font-bold tracking-wider">02 // CONSTRUCTION</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<h3 class="font-headline text-2xl text-on-surface uppercase font-bold leading-tight group-hover:text-primary-container transition-colors">
+              Make Construction Part of the Form
+            </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              Construction should not simply serve as a hidden mechanism that holds an object together. Connections, joints, and assembly systems can contribute to the visual identity of a design, allowing the way an object is made to become part of what makes it distinctive.
+            </p>
+</div>
+
+</div>
+<!-- Belief 03 -->
+<div class="bg-white p-7 rounded-sm border-t-4 border-tertiary-container border-x border-b border-[#E5E2DE] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6 group hover:-translate-y-1 reveal-elem delay-300 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs text-tertiary font-bold tracking-wider">03 // BEHAVIOUR</span>
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+</div>
+<h3 class="font-headline text-2xl text-on-surface uppercase font-bold leading-tight group-hover:text-tertiary transition-colors">
+              Let Material Behaviour Create Visual Interest
+            </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              Rather than relying on added decoration, visual character can emerge from how materials bend, overlap, stretch, weave, and interact. Material behaviour becomes an active design element that shapes both the appearance and experience of an object.
+            </p>
+</div>
+
+</div>
+<!-- Belief 04 -->
+<div class="bg-white p-7 rounded-sm border-t-4 border-on-surface border-x border-b border-[#E5E2DE] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-6 group hover:-translate-y-1 reveal-elem delay-400 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-mono text-xs text-on-surface font-bold tracking-wider">04 // EQUILIBRIUM</span>
+<span class="w-2 h-2 rounded-full bg-on-surface"></span>
+</div>
+<h3 class="font-headline text-2xl text-on-surface uppercase font-bold leading-tight group-hover:text-secondary-container transition-colors">
+              Balance Irregularity with Structure
+            </h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              Natural variations and unpredictable material qualities can bring uniqueness to a design. However, these irregularities need to be guided through intentional structures, proportions, and relationships to create a composition that feels expressive yet considered.
+            </p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: STANDOUT MANIFESTO STATEMENT -->
+<section class="w-full bg-white text-on-surface px-6 md:px-12 lg:px-16 py-24 relative overflow-hidden border-b border-[#E5E2DE]">
+<div class="absolute -right-8 -bottom-8 opacity-[0.05] pointer-events-none select-none">
+<span class="font-headline text-[260px] font-black leading-none text-on-surface">DNA</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-7xl mx-auto relative z-10">
+<div class="lg:col-span-7 flex flex-col gap-5 reveal-elem is-visible">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-sm w-fit border border-[#E5E2DE]">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-mono text-xs uppercase tracking-widest text-primary-container font-bold">CORE FOCUS STATEMENT</span>
+</div>
+<h3 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase leading-[1.08] tracking-tight text-on-surface">
+          I EXPLORE HOW <span class="underline decoration-4 text-secondary-container decoration-primary-container underline-offset-4">MATERIAL BEHAVIOUR</span> AND CONSTRUCTION BECOME THE VISUAL LANGUAGE OF AN OBJECT.
+        </h3>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed pt-2">
+          I am interested in how material behaviour and component construction shape the final form. I explore the balance between controlled structures and natural variations to create objects that are visually distinctive and structurally considered.
+        </p>
+</div>
+<div class="lg:col-span-5 bg-surface-container-low p-8 sm:p-10 rounded-sm border border-[#E5E2DE] shadow-sm flex flex-col gap-6 reveal-elem delay-200 is-visible">
+<div class="flex items-center justify-between border-b border-[#E5E2DE] pb-4">
+<span class="font-mono text-xs uppercase tracking-wider text-primary-container font-bold">AESTHETIC INTENT</span>
+<span class="font-mono text-[10px] text-outline uppercase">PROPOSITION 01</span>
+</div>
+<h4 class="font-headline text-2xl font-bold uppercase tracking-tight text-on-surface">
+          CURIOSITY BEYOND THE SURFACE.
+        </h4>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+          I want people to look beyond an object’s appearance and become curious about how it is made. How are its components connected? How does the material behave? What happens when different textures, structures, and surfaces interact?
+        </p>
+<div class="pt-4 border-t border-[#E5E2DE] flex items-center gap-2 font-mono text-[11px] text-secondary-container font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span>MATERIAL HONESTY IN PRACTICE</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: 05 CANONICAL PRINCIPLES -->
+<section class="w-full px-6 md:px-12 lg:px-16 py-24 bg-surface border-b border-[#E5E2DE]" id="principles">
+<div class="max-w-7xl mx-auto flex flex-col gap-12">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[#E5E2DE] pb-8 reveal-elem is-visible">
+<div class="flex flex-col gap-2">
+<div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-on-surface-variant font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>Design CRITERIA</span>
+</div>
+<h2 class="font-headline text-4xl sm:text-5xl lg:text-6xl text-on-surface uppercase font-extrabold tracking-tight">
+            05 CANONICAL PRINCIPLES
+          </h2>
+</div>
+
+</div>
+<!-- Principles Stack -->
+<div class="flex flex-col gap-6">
+<!-- Principle 01 -->
+<div class="bg-white border border-[#E5E2DE] p-8 md:p-10 rounded-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm hover:border-secondary-container/40 transition-colors reveal-elem is-visible">
+<div class="lg:col-span-2 flex flex-col">
+<span class="font-headline text-7xl lg:text-8xl font-black text-secondary-container leading-none">01</span>
+<span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant mt-2 font-bold">FOUNDATIONAL</span>
+</div>
+<div class="lg:col-span-10 flex flex-col gap-2">
+<h3 class="font-headline text-2xl lg:text-3xl font-extrabold uppercase text-on-surface leading-tight">
+              MATERIAL BEFORE DECORATION
+            </h3>
+<span class="font-mono text-sm text-secondary-container font-bold uppercase tracking-wider">
+              Let the material lead the design.
+            </span>
+<p class="font-body text-base text-on-surface mt-2 leading-relaxed">
+              Material selection goes beyond appearance. I explore how materials bend, hold their shape, and respond to different processes, using their inherent qualities to shape form and function.
+            </p>
+</div>
+</div>
+<!-- Principle 02 -->
+<div class="bg-white border border-[#E5E2DE] p-8 md:p-10 rounded-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm hover:border-primary-container/40 transition-colors reveal-elem delay-100 is-visible">
+<div class="lg:col-span-2 flex flex-col">
+<span class="font-headline text-7xl lg:text-8xl font-black text-primary-container leading-none">02</span>
+<span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant mt-2 font-bold">STRUCTURAL</span>
+</div>
+<div class="lg:col-span-10 flex flex-col gap-2">
+<h3 class="font-headline text-2xl lg:text-3xl font-extrabold uppercase text-on-surface leading-tight">
+              STRUCTURE CREATES CHARACTER
+            </h3>
+<span class="font-mono text-sm text-primary-container font-bold uppercase tracking-wider">
+              Make the way things are built part of their identity.
+            </span>
+<p class="font-body text-base text-on-surface mt-2 leading-relaxed">
+              I see construction as a visual language. Repetition, joints, and assembly methods create rhythm, proportions, and distinctive characteristics.
+            </p>
+</div>
+</div>
+<!-- Principle 03 -->
+<div class="bg-white border border-[#E5E2DE] p-8 md:p-10 rounded-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm hover:border-tertiary-container/40 transition-colors reveal-elem delay-200 is-visible">
+<div class="lg:col-span-2 flex flex-col">
+<span class="font-headline text-7xl lg:text-8xl font-black text-tertiary leading-none">03</span>
+<span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant mt-2 font-bold">VARIATION</span>
+</div>
+<div class="lg:col-span-10 flex flex-col gap-2">
+<h3 class="font-headline text-2xl lg:text-3xl font-extrabold uppercase text-on-surface leading-tight">
+              CONTROL THE IRREGULARITY
+            </h3>
+<span class="font-mono text-sm text-tertiary font-bold uppercase tracking-wider">
+              Find order within natural variations.
+            </span>
+<p class="font-body text-base text-on-surface mt-2 leading-relaxed">
+              I embrace variations and imperfections from materials and making processes, balancing them through repetition, proportion, and structural logic.
+            </p>
+</div>
+</div>
+<!-- Principle 04 -->
+<div class="bg-white border border-[#E5E2DE] p-8 md:p-10 rounded-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm hover:border-on-surface/40 transition-colors reveal-elem delay-300 is-visible">
+<div class="lg:col-span-2 flex flex-col">
+<span class="font-headline text-7xl lg:text-8xl font-black text-on-surface leading-none">04</span>
+<span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant mt-2 font-bold">DYNAMIC</span>
+</div>
+<div class="lg:col-span-10 flex flex-col gap-2">
+<h3 class="font-headline text-2xl lg:text-3xl font-extrabold uppercase text-on-surface leading-tight">
+              MAKE CONTRAST DO THE WORK
+            </h3>
+<span class="font-mono text-sm text-secondary-container font-bold uppercase tracking-wider">
+              Create visual interest through relationships.
+            </span>
+<p class="font-body text-base text-on-surface mt-2 leading-relaxed">
+              I use differences in material, texture, colour, and proportion to create visual depth and character without excessive decoration.
+            </p>
+</div>
+</div>
+<!-- Principle 05 -->
+<div class="bg-white border border-[#E5E2DE] p-8 md:p-10 rounded-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm hover:border-secondary-container/40 transition-colors reveal-elem delay-400 is-visible">
+<div class="lg:col-span-2 flex flex-col">
+<span class="font-headline text-7xl lg:text-8xl font-black text-secondary-container leading-none">05</span>
+<span class="font-mono text-xs uppercase tracking-widest text-on-surface-variant mt-2 font-bold">ETHIC</span>
+</div>
+<div class="lg:col-span-10 flex flex-col gap-2">
+<h3 class="font-headline text-2xl lg:text-3xl font-extrabold uppercase text-on-surface leading-tight">
+              DESIGN FOR MATERIAL HONESTY
+            </h3>
+<span class="font-mono text-sm text-secondary-container font-bold uppercase tracking-wider">
+              Allow materials to reveal how they are made.
+            </span>
+<p class="font-body text-base text-on-surface mt-2 leading-relaxed">
+              I keep joints, edges, layers, and surface transitions visible, allowing the materials and making processes to define the object's identity.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 04: VISUAL LANGUAGE (SYNTAX - 6 Modular Elements Bento Grid) -->
+<section class="w-full bg-surface-container-low px-6 md:px-12 lg:px-16 py-24 border-b border-[#E5E2DE]" id="syntax">
+<div class="max-w-7xl mx-auto flex flex-col gap-16">
+<div class="flex flex-col gap-3 max-w-4xl reveal-elem is-visible">
+<div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-on-surface-variant font-bold">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>DESIGN PHILOSOPHY</span>
+</div>
+<h2 class="font-headline text-4xl sm:text-5xl lg:text-6xl text-on-surface font-extrabold uppercase tracking-tight">
+          HOW MY PHILOSOPHY TAKES FORM.
+        </h2>
+<p class="font-body text-base text-on-surface-variant">
+          Six foundational pillars translating intangible conceptual beliefs into tangible spatial and industrial properties.
+        </p>
+</div>
+<!-- Bento Grid (6 Items) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- 01 Form -->
+<div class="bg-white p-6 rounded-sm border border-[#E5E2DE] flex flex-col justify-between gap-6 group hover:border-secondary-container transition-all shadow-sm reveal-elem delay-100 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between border-b border-[#E5E2DE] pb-3 font-mono text-xs">
+<span class="text-secondary-container font-bold">01</span>
+
+</div>
+<h3 class="font-headline text-2xl font-bold uppercase text-on-surface">FORM</h3>
+<span class="font-mono text-xs text-secondary-container font-bold uppercase">Repetition into Volume.</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              I repeat, layer, and connect simple geometric elements to create complex compositions through rhythm and arrangement.
+            </p>
+</div>
+<div class="w-full h-44 bg-surface-container overflow-hidden rounded-sm relative">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Monochromatic macro studio shot of repetitive geometric wooden fins stacked in dynamic rhythmic sequence casting crisp linear shadows under diffuse gallery lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzF-wzCOZ9sZMTKaU0ciiuBvTe5tH-5P-dSMUKrsDGs2sc5PRqUyY5I5Q7lUOh-rq1yKKvU6Yp5BLZrqs4Z27AP7zUSv0-aVxrs3yleHGRAWsXkkDAOoC7GFWs9uuEDbi3_6EpoqN6uykWN6YHPWcFdj1I8TnGFbdMj2aU_cwAAEZLgubdFUCnStTgVKGLPs6GJK4lDBs6hAItVpdqVXOw9aWVul10BstjuuX9vXqy5SVWv8f2aA">
+</div>
+</div>
+<!-- 02 Material -->
+<div class="bg-white p-6 rounded-sm border border-[#E5E2DE] flex flex-col justify-between gap-6 group hover:border-primary-container transition-all shadow-sm reveal-elem delay-200 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between border-b border-[#E5E2DE] pb-3 font-mono text-xs">
+<span class="text-primary-container font-bold">02</span>
+
+</div>
+<h3 class="font-headline text-2xl font-bold uppercase text-on-surface">MATERIAL</h3>
+<span class="font-mono text-xs text-primary-container font-bold uppercase">Behaviour as a Design Tool.</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              I explore materials through their physical and sensory qualities, focusing on how they bend, overlap, connect, and respond to making processes.
+            </p>
+</div>
+<div class="w-full h-44 bg-surface-container overflow-hidden rounded-sm relative">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Tactile close-up of bent woven natural rattan fiber and industrial technical textile webbing intersecting over polished concrete surface under raking soft daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuZkwJgk-IdDTvI2BkU-jujLaOLFR9yqR5ibd0GLFuxoZPx1HAdreTRyVzEsQRpo83bVLy6Fdqcbp5mqGukGGeX436oXRA5ybVQB6auy9skO99Zgam1WII_al5XFIWXq-rzsPabQOLwWpUeEw78yS_tQGQmVtEkthARoCjA8ebOR0hxrcXszxZvzkIikbQj_yh0onqEWeHwJ6TNk1R40Vs9GnIWVUs9BKdYSje">
+</div>
+</div>
+<!-- 03 Colour -->
+<div class="bg-white p-6 rounded-sm border border-[#E5E2DE] flex flex-col justify-between gap-6 group hover:border-secondary-container transition-all shadow-sm reveal-elem delay-300 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between border-b border-[#E5E2DE] pb-3 font-mono text-xs">
+<span class="text-secondary-container font-bold">03</span>
+
+</div>
+<h3 class="font-headline text-2xl font-bold uppercase text-on-surface">COLOUR</h3>
+<span class="font-mono text-xs text-secondary-container font-bold uppercase">Playful Colour Composition.</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              I use colour to add energy and distinction, emphasizing repeated elements, connections, and contrasts.
+            </p>
+</div>
+<div class="w-full h-44 bg-surface-container overflow-hidden rounded-sm relative">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="High contrast studio photograph of vermilion red lacquered components paired alongside cobalt blue architectural swatches against neutral ivory gallery cardstock." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSjFzeAO9a-S1On2vbJKe_72IqiJ57NY0TbrwnS9hPniuex4wogKnRBJgf5dfsoB1fLjXhtA0trP_-ywoC2p7nkyHRerjDfNZtheqA3A6bgrk9KrBqPLfTSzAF5SO7o2G8AxAF00iyh30IWYqUWUBELLaugemsOjIeiKLTGWldGYri7kT0netk7ux2CDTaOdi_R4HZPiBd7mGtfV9tK8PNSonlJhef8tfwRJRgbCCRS9-29VAqUQ">
+</div>
+</div>
+<!-- 04 Proportion -->
+<div class="bg-white p-6 rounded-sm border border-[#E5E2DE] flex flex-col justify-between gap-6 group hover:border-primary-container transition-all shadow-sm reveal-elem delay-100 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between border-b border-[#E5E2DE] pb-3 font-mono text-xs">
+<span class="text-primary-container font-bold">04</span>
+<span class="text-outline uppercase">SPATIAL</span>
+</div>
+<h3 class="font-headline text-2xl font-bold uppercase text-on-surface">PROPORTION</h3>
+<span class="font-mono text-xs text-primary-container font-bold uppercase">Solid Meets Open.</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              I balance solid volumes with lightweight structures, using differences in thickness and open spaces to create visual tension.
+            </p>
+</div>
+<div class="w-full h-44 bg-surface-container overflow-hidden rounded-sm relative">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Architectural study of a solid chunky terrazzo mass balanced delicately over an openwork slender steel wireframe grid, dramatic negative space composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2jNz6tprAxg8K0devMXVdC3ZfYOK5t5Pr-Pll7AOOGZZrG8c5VvkusZmosIvYfuFCKtunNApV5BqiK8OZEmyv5T4Cf_lkyhSaxe5NOsM2rRoRNEBfNwyVjZ39LRVMmdaWHqMq11WII-T8OcH3-RarSSon8m-fkSeFEYQkaEjqJCAABn-odKngB_PyTS6CEKdb4ugFI6lSXoy14C5kwM04hPszf-EaGOfKb12-fO0n7FGpm1WQ0g">
+</div>
+</div>
+<!-- 05 Detail -->
+<div class="bg-white p-6 rounded-sm border border-[#E5E2DE] flex flex-col justify-between gap-6 group hover:border-secondary-container transition-all shadow-sm reveal-elem delay-200 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between border-b border-[#E5E2DE] pb-3 font-mono text-xs">
+<span class="text-secondary-container font-bold">05</span>
+<span class="text-outline uppercase">MICRO-LOGIC</span>
+</div>
+<h3 class="font-headline text-2xl font-bold uppercase text-on-surface">DETAIL</h3>
+<span class="font-mono text-xs text-secondary-container font-bold uppercase">Details That Reveal.</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              I use material layers, exposed edges, and finishing variations to reveal the making process rather than add unnecessary decoration.
+            </p>
+</div>
+<div class="w-full h-44 bg-surface-container overflow-hidden rounded-sm relative">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Extreme macro photograph of cross-laminated plywood ply edges and counter-sunk flush brass fastener revealing pure honest fabrication technique." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAESKr5hGIk5Z1hfZ_ej01OjrTojip8UDqaEu63cXSfbflDSf8c68Pm_pZsl4hAHGWSjWi2zhnef7kry14hfE0vKLmdxbJRcPiAtoDemAtWn-cMa80A66pQZKrgW2NJSeg6u0MF6MBj52nfG2VZQyf8nWroMyTmY74M6fXYDxddFoga01l4t9niGYiEIC9T0YKRDLa6kYe7UEbGXr8i12CiSXzVtulf0RI0MQClQWszyyCbozOj-g">
+</div>
+</div>
+<!-- 06 Joinery -->
+<div class="bg-white p-6 rounded-sm border border-[#E5E2DE] flex flex-col justify-between gap-6 group hover:border-tertiary transition-all shadow-sm reveal-elem delay-300 is-visible">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between border-b border-[#E5E2DE] pb-3 font-mono text-xs">
+<span class="text-tertiary font-bold">06</span>
+<span class="text-outline uppercase">INTERACTION</span>
+</div>
+<h3 class="font-headline text-2xl font-bold uppercase text-on-surface">JOINERY</h3>
+<span class="font-mono text-xs text-tertiary font-bold uppercase">Connection as Expression.</span>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+              I explore joints as functional and visual elements, using interlocking and modular connections to unite individual components.
+            </p>
+</div>
+<div class="w-full h-44 bg-surface-container overflow-hidden rounded-sm relative">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Editorial detail shot of an interlocking mortise and tenon wooden joint secured with a bright vermilion locking pin, crisp shadows on raw timber." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpLRSCzON4HRFF3txbhRZ5B9L0l6a_NQjYlcF4aN7cMEwAE1tG3Pc3WnxX0cL_cQQr0xxVCzgA4KhOI82F2GCnn8Z18znqBankslSDqXpIAuI_LD7WrGwPbnCwemv_BidGt-NCVV8rnfwtfc4AnD3siIBSmCd2ld1DLxv7WUzdm2bVtt6ODHsOZduOlZTFpoqXK6Ixz8RbN7_9WH0SvXj9XmPT5wuzo4B6eL_n">
+</div>
+</div>
+</div>
+<!-- PLAYFUL PROCESS FLOW (4 Phases of Material Realization) -->
+<div class="bg-white p-8 md:p-12 rounded-sm border border-[#E5E2DE] shadow-sm reveal-elem is-visible">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 pb-4 border-b border-[#E5E2DE]">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-mono text-xs uppercase tracking-wider text-on-surface-variant font-bold">FOUR PHASES OF MATERIAL REALIZATION</span>
+</div>
+<span class="font-mono text-[11px] text-outline uppercase">PROCESS METHODOLOGY</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Step 1 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-sm bg-secondary-container text-white font-mono text-xs font-bold flex items-center justify-center">01</span>
+<h4 class="font-headline text-lg uppercase font-bold text-on-surface">EXPLORE</h4>
+</div>
+<span class="font-mono text-xs text-secondary-container font-semibold uppercase tracking-wider">MATERIAL FOUNDATIONS</span>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+              Understand material properties, limitations, and possibilities through direct tactile observation and physical cataloguing.
+            </p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-sm bg-primary-container text-white font-mono text-xs font-bold flex items-center justify-center">02</span>
+<h4 class="font-headline text-lg uppercase font-bold text-on-surface">EXPERIMENT</h4>
+</div>
+<span class="font-mono text-xs text-primary-container font-semibold uppercase tracking-wider">KINETIC BEHAVIOUR</span>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+              Investigate how materials bend, overlap, connect, and transform when subjected to structural tension, heat, and weaving.
+            </p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-sm bg-tertiary-container text-[#fba315] font-mono text-xs font-bold flex items-center justify-center">03</span>
+<h4 class="font-headline text-lg uppercase font-bold text-on-surface">CONSTRUCT</h4>
+</div>
+<span class="font-mono text-xs text-tertiary font-semibold uppercase tracking-wider">SYSTEMIC REPETITION</span>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+              Develop forms through repetition, layering, and structural systems, establishing honest structural rules for assembly.
+            </p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-sm bg-on-surface text-white font-mono text-xs font-bold flex items-center justify-center">04</span>
+<h4 class="font-headline text-lg uppercase font-bold text-on-surface">EXPRESS</h4>
+</div>
+<span class="font-mono text-xs text-on-surface font-semibold uppercase tracking-wider">REVEALED REALITY</span>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+              Reveal material character through contrast, proportion, texture, and visible construction without superficial decoration.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 05: SELECTED WORKS (THREE REFINED EDITORIAL MONOGRAPHS) -->
+<section class="w-full px-6 md:px-12 lg:px-16 py-28 flex flex-col gap-24" id="works">
+<div class="max-w-7xl mx-auto w-full flex flex-col gap-24">
+<!-- Section Intro Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[#E5E2DE] pb-8 reveal-elem is-visible">
+<div class="max-w-3xl flex flex-col gap-3">
+<div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-on-surface-variant font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>PORTFOLIO</span>
+</div>
+<h2 class="font-headline text-4xl sm:text-6xl lg:text-7xl text-on-surface uppercase font-extrabold leading-[0.92] tracking-tight">
+            ONE DESIGN DNA.<br>
+<span class="text-secondary-container">THREE INTERPRETATIONS.</span>
+</h2>
+</div>
+<p class="font-body text-base text-on-surface-variant max-w-md leading-relaxed">
+          Each project explores a different possibility of material, structure, and form. Although their functions and appearances differ, they share a common approach: transforming simple elements and functional construction into distinctive visual expressions.
+        </p>
+</div>
+<!-- ==========================================
+           PRODUCT 01: MODULAR JEWELRY ORGANIZER
+      ========================================== -->
+<article class="bg-white border border-[#E5E2DE] rounded-sm p-6 sm:p-10 lg:p-12 flex flex-col gap-10 shadow-sm relative overflow-hidden group reveal-elem is-visible" id="work-p1"><div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"><div class="lg:col-span-5 flex flex-col gap-6"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DE] pb-4"></div><div><span class="font-mono text-xs uppercase tracking-wider text-secondary-container font-bold block mb-1">PRODUCT DESIGN // JEWELRY ORGANIZATION</span><h3 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase text-on-surface leading-tight tracking-tight cursor-pointer" onclick="toggleProjectDrawer('p1')">01. STORAGE AS A DISPLAY</h3><p class="font-serif italic text-base sm:text-lg text-on-surface-variant mt-2">Terrazzo Jewelry Organizer</p></div><div class="flex flex-col gap-4 text-on-surface"><p class="font-body text-sm leading-relaxed text-on-surface"><span class="aJVfog font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none" style="color: rgba(0,0,0,var(--O42jJQ,1)); caret-color: rgb(0, 0, 0); --Ys-XuQ: none; font-kerning: normal;">This design reimagines jewelry storage as an interactive display, challenging the conventional idea of keeping accessories hidden away. Inspired by LEGO's modular logic, it explores the idea of adaptability, where individual components come together to create a system that evolves through user interaction.</span></p><p class="font-body text-sm leading-relaxed text-on-surface-variant"><span class="aJVfog font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none" style="color: rgba(0,0,0,var(--O42jJQ,1)); caret-color: rgb(0, 0, 0); --Ys-XuQ: none; font-kerning: normal;">The organizer consists of stackable geometric modules secured by a vertical side panel, which also functions as a hanging space for necklaces and bracelets. Terrazzo introduces a contrast between structured geometry and natural irregularity, while vibrant colour combinations give each module its own identity within the composition.</span></p></div><div class="p-4 rounded-lg border border-[#E5E2DE] bg-surface-container-low flex flex-col gap-2.5"><span class="font-mono text-[11px] uppercase font-bold text-on-surface tracking-wider">DESIGN DNA IN PRACTICE</span><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-secondary-container font-semibold">Material Before Decoration</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-on-surface font-semibold">Control The Irregularity</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-primary-container font-semibold">Modular Assembly</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-tertiary font-semibold">Revealed Potential</span></div></div><details class="group/acc rounded-xl border border-[#E5E2DE] bg-white overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md hover:border-secondary-container/50" id="drawer-project-1"><summary class="py-3.5 px-5 bg-on-surface hover:bg-secondary-container text-white flex items-center justify-between cursor-pointer font-mono text-xs uppercase font-bold transition-all duration-200 select-none list-none shadow-sm"><div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary-container group-open/acc:bg-butter-yellow transition-colors"></span><span class="tracking-wider">View Technical Specifications &amp; Joinery Breakdown</span></div><div class="flex items-center gap-2"><span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-white/10 text-white/90 group-open/acc:bg-black/20">SPECS</span><span class="material-symbols-outlined text-lg transition-transform duration-300 group-open/acc:rotate-180">expand_more</span></div></summary><div class="px-5 pb-5 pt-3 border-t border-[#E5E2DE] bg-surface-container-low flex flex-col gap-3 font-mono text-xs text-on-surface-variant"><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">PRIMARY MATERIAL</span><p class="text-[11px] leading-relaxed text-on-surface">Precision-cast mineral terrazzo with polished basalt and terracotta fragments.</p></div><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">FABRICATION &amp; JOINERY</span><p class="text-[11px] leading-relaxed text-on-surface">Milled modular notches allow tactile stackability. Vertical interlocking side bracket</p></div><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">SPECIFICATION NOTES</span><p class="text-[11px] leading-relaxed text-on-surface">Solid terrazzo introduces tactile visual contrast against precise modular geometry, while lively mineral chips distinguish individual components.</p></div><div class="pt-2"><button class="w-full py-2.5 bg-on-surface hover:bg-secondary-container text-white font-headline text-xs font-bold uppercase tracking-wider rounded-sm transition-all duration-200 inline-flex items-center justify-center gap-2 shadow-sm" onclick="openProjectModal('p1')"><span>OPEN FULL ARCHIVE SPEC</span><span class="material-symbols-outlined text-[15px]">arrow_outward</span></button></div></div></details></div><div class="lg:col-span-7 flex flex-col gap-4"><div class="bg-[#FCF9F5] p-3 sm:p-4 rounded-2xl border border-[#E5E2DE] shadow-sm"><div class="w-full aspect-[16/10] bg-surface-container overflow-hidden rounded-xl relative cursor-pointer" onclick="toggleProjectDrawer('p1')"><img class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.02]" data-alt="Editorial product studio photography of a modular terrazzo jewelry organizer on a warm off-white linen pedestal. Chunky terrazzo base with terracotta, basalt chips, and brass pins." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9BChzsJ2Mij2tQOO24pjXsNBhUnjUCAwwibtwIeiL5fk2dapDPoGjrYVp-H-7XtjHQ4YL3io-YupdvbrR5Dc8MDg2G400RhMYr37Bs52RCsKqHyhmS7dkwvqPNP9m6It06oGpWptvPZSoohPkm0-d22_o0joYrshQocJsiEppxdEbwwNDS-HJRhFfJJEfbRSSKQHe20sfGMgivxYNnvpF2QYAzbuUh6-_XejsDqffFMZyifq0VQ"></div></div><div class="grid grid-cols-1 sm:grid-cols-1 gap-4"><div class="bg-[#FCF9F5] p-3 rounded-2xl border border-[#E5E2DE] flex flex-col gap-2.5"><div class="w-full aspect-[16/9] sm:aspect-[21/9] bg-surface-container overflow-hidden rounded-xl flex items-center justify-center p-2"><img class="w-full h-full object-contain transition-transform duration-500 hover:scale-105" data-alt="Macro detail of speckled terrazzo aggregate with smooth polished surface and precision milled notch joint." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI5hj3qGycCUHiR3kxWlCH-MV9blzaVEy9LuAbfI3ldUEkpY7k7W-EZ6IrA58QmGn9JX2q_1KW4oqj3rlNkofS9y0u3nXm8q7FjvYh6wWYnVJHEFFglCLDH0Ue6cLpI9SNQ547_PVkXrRIWYxrEie3zG8-dzW9W7POANKQDCoENWGqnoPtqpIU4o8usTR8PodTljR4UtWYNYOLvzRQRdL2LJa5zdg_mU2BxuRPCR4tmOYT2J4Sgg"></div><div class="flex items-center justify-between text-on-surface font-mono text-[11px] px-1"><span class="font-bold uppercase">DETAIL pRODUCT</span></div></div></div></div></div></article>
+<!-- ==========================================
+           PRODUCT 02: REPETITION-BASED STOOL & BENCH
+      ========================================== -->
+<article class="bg-white border border-[#E5E2DE] rounded-sm p-6 sm:p-10 lg:p-12 flex flex-col gap-10 shadow-sm relative overflow-hidden group reveal-elem is-visible" id="work-p2"><div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"><div class="lg:col-span-5 flex flex-col gap-6"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DE] pb-4"></div><div><span class="font-mono text-xs uppercase tracking-wider text-primary-container font-bold block mb-1">FURNITURE DESIGN // Bench &amp; stool</span><h3 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase text-on-surface leading-tight tracking-tight cursor-pointer" onclick="toggleProjectDrawer('p2')">02. REPETITION INTO RHYTHM</h3><p class="font-serif italic text-base sm:text-lg text-on-surface-variant mt-2">Plywood &amp; Woven Webbing Stool &amp; Bench</p></div><div class="flex flex-col gap-4 text-on-surface"><p class="font-body text-sm leading-relaxed text-on-surface"><span class="aJVfog font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none" style="color: rgba(0,0,0,var(--O42jJQ,1)); caret-color: rgb(0, 0, 0); --Ys-XuQ: none; font-kerning: normal;">This project explores the potential of a simple U-shaped element to create a distinctive furniture identity through repetition. By connecting individual forms into a larger composition, the design demonstrates how structural logic can become an aesthetic language, where rhythm and proportion define the overall silhouette.</span></p><p class="font-body text-sm leading-relaxed text-on-surface-variant"><span class="aJVfog font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none" style="color: rgba(0,0,0,var(--O42jJQ,1)); caret-color: rgb(0, 0, 0); --Ys-XuQ: none; font-kerning: normal;">The stool and bench are constructed from repeated U-shaped plywood elements that establish both their silhouette and structural support. The layered plywood edges reveal the material's construction, while the arrangement of solid forms and open spaces creates visual depth and a balance between structural consistency and visual variation.</span></p></div><div class="p-4 rounded-lg border border-[#E5E2DE] bg-surface-container-low flex flex-col gap-2.5"><span class="font-mono text-[11px] uppercase font-bold text-on-surface tracking-wider">DESIGN DNA IN PRACTICE</span><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-primary-container font-semibold">Structure Creates Character</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-secondary-container font-semibold">Repetition Into Volume</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-on-surface font-semibold">Solid Meets Open</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-tertiary font-semibold">Dynamic Tension</span></div></div><details class="group/acc rounded-xl border border-[#E5E2DE] bg-white overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md hover:border-primary-container/50" id="drawer-project-2" open=""><summary class="py-3.5 px-5 bg-on-surface hover:bg-primary-container text-white flex items-center justify-between cursor-pointer font-mono text-xs uppercase font-bold transition-all duration-200 select-none list-none shadow-sm"><div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-primary-container group-open/acc:bg-butter-yellow transition-colors"></span><span class="tracking-wider">View Technical Specifications &amp; Joinery Breakdown</span></div><div class="flex items-center gap-2"><span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-white/10 text-white/90 group-open/acc:bg-black/20">SPECS</span><span class="material-symbols-outlined text-lg transition-transform duration-300 group-open/acc:rotate-180">expand_more</span></div></summary><div class="px-5 pb-5 pt-3 border-t border-[#E5E2DE] bg-surface-container-low flex flex-col gap-3 font-mono text-xs text-on-surface-variant"><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">PRIMARY MATERIALS</span><p class="text-[11px] leading-relaxed text-on-surface">18mm FSC-certified Baltic birch cross-laminated aircraft plywood, clear matte PU finish.</p></div><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">FABRICATION &amp; JOINERY</span><p class="text-[11px] leading-relaxed text-on-surface">Continuous woven strap path through CNC-routed radius slots. Mechanical tension establishes structural rigidity without glue joints.</p></div><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">SPECIFICATION NOTES</span><p class="text-[11px] leading-relaxed text-on-surface">The multi-colored pattern accentuates the weaving order, turning functional tension into visual texture. The rhythm of light between wood fins keeps the substantial 180cm bench visually light and buoyant.</p></div><div class="pt-2"><button class="w-full py-2.5 bg-on-surface hover:bg-primary-container text-white font-headline text-xs font-bold uppercase tracking-wider rounded-sm transition-all duration-200 inline-flex items-center justify-center gap-2 shadow-sm" onclick="openProjectModal('p2')"><span>OPEN FULL ARCHIVE SPEC</span><span class="material-symbols-outlined text-[15px]">arrow_outward</span></button></div></div></details></div><div class="lg:col-span-7 flex flex-col gap-4"><div class="bg-[#FCF9F5] p-3 sm:p-4 rounded-2xl border border-[#E5E2DE] shadow-sm"><div class="w-full aspect-[16/10] bg-surface-container overflow-hidden rounded-xl relative cursor-pointer" onclick="toggleProjectDrawer('p2')"><img class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.02]" data-alt="Editorial furniture design photograph of a sculptural modern bench made from repetitive curved plywood slats and tensioned vermilion textile webbing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAefDNYz6Ef9ZxpjqSFCfJEYg6GgtyY0kqTz9SJ_aZ_M2pSQ_7dBpoROLTXS6ks-7Jm3HeyGWEuUKJoAbJuvJlLbeIa_CGJBEYLNDd6l3TJHVZLGYsK16egZ_5GJe7e_umI2Pxo0sJkC2sY3TeLLLcsYFe-TjauNa0ugto6Tgj273sh0vBFHgBcvxslr9I-a5i0UCiu3k_5nE5tlyDQu1hygfELLKER4taF9K1RLe3-2B7H7Gyf-A"></div></div><div class="grid grid-cols-1 sm:grid-cols-1 gap-4"><div class="bg-[#FCF9F5] p-3 rounded-2xl border border-[#E5E2DE] flex flex-col gap-2.5"><div class="w-full aspect-[16/9] sm:aspect-[21/9] bg-surface-container overflow-hidden rounded-xl flex items-center justify-center"><img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Macro detail of heavy duty woven red industrial webbing wrapping through precision CNC routed wooden slots." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD1sPiEA9eUaJUz8Xc2WRFQCIamQG8PlDRBHzzgr-4333YaYP1r5o9jBYZumnk8tUcgMwKMGuq0jSahIxr6-hadikIwlO5xbJorqaTFVOpbrye5lq_UOot_CEtTEMaWDkXfgAmBI2tTMV6f7gGFraZ31IPBsCBjrNuyZl3vU3XWLxFs5jaNDgfUmDQlv9jVw_dXZOkzyQ-fqPxYU0zUq7skzDB8LMwEmMcw2F2W_Gsc59zlcpVEA"></div><div class="flex items-center justify-between text-on-surface font-mono text-[11px] px-1"><span class="font-bold uppercase">DETAIL pRODUCT</span></div></div></div></div></div></article>
+<!-- ==========================================
+           PRODUCT 03: MODULAR WEBBING LAMP
+      ========================================== -->
+<article class="bg-white border border-[#E5E2DE] rounded-sm p-6 sm:p-10 lg:p-12 flex flex-col gap-10 shadow-sm relative overflow-hidden group reveal-elem is-visible" id="work-p3"><div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"><div class="lg:col-span-5 flex flex-col gap-6"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DE] pb-4"></div><div><span class="font-mono text-xs uppercase tracking-wider text-tertiary font-bold block mb-1">LIGHTING DESIGN // PENDANT LAMP</span><h3 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase text-on-surface leading-tight tracking-tight cursor-pointer" onclick="toggleProjectDrawer('p3')">03. STRUCTURE OF LIGHT</h3><p class="font-serif italic text-base sm:text-lg text-on-surface-variant mt-2">Plywood &amp; Blue Webbing Lamp</p></div><div class="flex flex-col gap-4 text-on-surface"><p class="font-body text-sm leading-relaxed text-on-surface"><span class="aJVfog font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none" style="color: rgba(0,0,0,var(--O42jJQ,1)); caret-color: rgb(0, 0, 0); --Ys-XuQ: none; font-kerning: normal;">This lighting project explores weaving as more than a construction technique, positioning it as the defining visual language of the object. Through repetition and modular connections, the design investigates how material arrangement and negative space can shape the experience of light.</span></p><p class="font-body text-sm leading-relaxed text-on-surface-variant"><span class="aJVfog font-feature-liga-off font-feature-clig-off font-feature-calt-off text-decoration-none text-strikethrough-none" style="color: rgba(0,0,0,var(--O42jJQ,1)); caret-color: rgb(0, 0, 0); --Ys-XuQ: none; font-kerning: normal;">Repeated geometric modules form a structured plywood framework, with woven webbing creating the main surface. Blue webbing contrasts with the natural wood, adding a contemporary character. Carefully considered spacing allows light to pass through, casting layered shadows that extend the visual expression beyond the object itself.</span></p></div><div class="p-4 rounded-lg border border-[#E5E2DE] bg-surface-container-low flex flex-col gap-2.5"><span class="font-mono text-[11px] uppercase font-bold text-on-surface tracking-wider">DESIGN DNA IN PRACTICE</span><div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-tertiary font-semibold">Material Before Decoration</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-secondary-container font-semibold">Make Contrast Do The Work</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-primary-container font-semibold">Connection As Expression</span><span class="px-2.5 py-1 text-xs font-mono rounded-lg border border-[#E5E2DE] bg-white text-on-surface font-semibold">Optical Interaction</span></div></div><details class="group/acc rounded-xl border border-[#E5E2DE] bg-white overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md hover:border-tertiary/50" id="drawer-project-3" open=""><summary class="py-3.5 px-5 bg-on-surface hover:bg-tertiary text-white flex items-center justify-between cursor-pointer font-mono text-xs uppercase font-bold transition-all duration-200 select-none list-none shadow-sm"><div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim group-open/acc:bg-butter-yellow transition-colors"></span><span class="tracking-wider">View Technical Specifications &amp; Joinery Breakdown</span></div><div class="flex items-center gap-2"><span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-sm bg-white/10 text-white/90 group-open/acc:bg-black/20">SPECS</span><span class="material-symbols-outlined text-lg transition-transform duration-300 group-open/acc:rotate-180">expand_more</span></div></summary><div class="px-5 pb-5 pt-3 border-t border-[#E5E2DE] bg-surface-container-low flex flex-col gap-3 font-mono text-xs text-on-surface-variant"><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">PRIMARY MATERIALS</span><p class="text-[11px] leading-relaxed text-on-surface">18mm FSC-certified Baltic birch cross-laminated aircraft plywood, Polyester webbing in custom Pantone vermilion and cobalt.</p></div><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">FABRICATION &amp; JOINERY</span><p class="text-[11px] leading-relaxed text-on-surface">Assembled via exposed, honest pin joints. Integrated warm 2700K LED core with micro-prismatic acrylic diffuser. Spring tension geometry secures the webbing rings.</p></div><div class="flex flex-col gap-1"><span class="font-bold text-on-surface uppercase text-[11px]">SPECIFICATION NOTES</span><p class="text-[11px] leading-relaxed text-on-surface">When illuminated, light escapes through the woven apertures, projecting layered geometries into the surrounding room. Natural cane curvature softens integrated LED light emission.</p></div><div class="pt-2"><button class="w-full py-2.5 bg-on-surface hover:bg-tertiary text-white font-headline text-xs font-bold uppercase tracking-wider rounded-sm transition-all duration-200 inline-flex items-center justify-center gap-2 shadow-sm" onclick="openProjectModal('p3')"><span>OPEN FULL ARCHIVE SPEC</span><span class="material-symbols-outlined text-[15px]">arrow_outward</span></button></div></div></details></div><div class="lg:col-span-7 flex flex-col gap-4"><div class="bg-[#FCF9F5] p-3 sm:p-4 rounded-2xl border border-[#E5E2DE] shadow-sm"><div class="w-full aspect-[16/10] bg-surface-container overflow-hidden rounded-xl relative cursor-pointer" onclick="toggleProjectDrawer('p3')"><img class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.02]" data-alt="Editorial lighting design photograph of an architectural pendant lamp composed of curved natural rattan loops bound by vibrant cobalt blue and vermilion tension straps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgDm9Cplv1FXr_pZtbGhu2_2NtA6iEsLCN2b76CmeNJ1Pz9wzByffVr-884maPSHP532xgUUK8FHJVwmWvDMVgCai7mjTj0v2r7K-VaGwpry037C9voUUYQ60kNLXzLtIMjJSErXWvIk7uhRH_d-E3urbzmdBgx9fGS_Z3PwJYvUFS4ESIvysYjEuZmehCJZzdm1FozzvFeojk1ZD1XMRbBI6OF4hSbn-gaodxBTV48ZFADRMX9A"></div></div><div class="grid grid-cols-1 sm:grid-cols-1 gap-4"><div class="bg-[#FCF9F5] p-3 rounded-2xl border border-[#E5E2DE] flex flex-col gap-2.5"><div class="w-full aspect-[16/9] sm:aspect-[21/9] bg-surface-container overflow-hidden rounded-xl flex items-center justify-center"><img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" data-alt="Detail shot of the diffused shadow pattern cast by illuminated bent natural cane rattan onto a light textured gallery wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0wWf9EWa-x99-SkBbJtl5Sur_vCTG8w-xfy5HIH7LbAaVwuvRwv9DpGtvIBKBWsWSnZ8qsPG_wsRkgm3QtAQ5jIiKy5-i-bgZq-6o2WmxGznriagx9Ai6nJtQkm9s-LxBnIgMVAY5NxG1qO36d_JVxAZnFHuoBrNDWMovk7JyE_I-VJOkjwM96F8Ob32d2R3eIeVBPi_7fnfIwFxA9Q0rbJHGD3E_LtbX7Gq9-ZwqaKi-kPOt3Q"></div><div class="flex items-center justify-between text-on-surface font-mono text-[11px] px-1"><span class="font-bold uppercase">DETAIL pRODUCT</span><span class="text-tertiary font-semibold">FIG. 03.A</span></div></div></div></div></div></article>
+</div>
+</section>
+<!-- INTERACTIVE PROJECT DETAIL MODAL / ARCHITECTURAL DRAWER -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-300" id="projectModal">
+<div class="fixed inset-y-0 right-0 w-full max-w-2xl bg-white p-6 sm:p-10 overflow-y-auto flex flex-col justify-between gap-8 shadow-2xl border-l border-[#E5E2DE]">
+<!-- Header -->
+<div class="flex items-center justify-between pb-4 border-b border-[#E5E2DE]">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 bg-secondary-container rounded-sm"></span>
+<span class="font-mono text-xs text-secondary-container font-bold tracking-wider" id="modalMetaCode">SPEC. 03 // WEBBING LUMINAIRE</span>
+</div>
+<button aria-label="Close Specification Drawer" class="w-10 h-10 bg-surface-container hover:bg-secondary-container hover:text-white flex items-center justify-center rounded-sm transition-colors text-on-surface focus:outline-none" onclick="closeProjectModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Body -->
+<div class="flex flex-col gap-6">
+<div>
+<span class="font-mono text-xs text-on-surface-variant uppercase tracking-wider font-semibold" id="modalCategory">Lighting Design / Ambient System</span>
+<h3 class="font-headline text-3xl sm:text-4xl text-on-surface uppercase font-extrabold mt-1 leading-tight" id="modalTitle">STRUCTURE OF LIGHT</h3>
+<p class="font-mono text-xs text-secondary-container font-bold mt-2 uppercase tracking-wide" id="modalSubtitle">Materials: Steamed Rattan Cane &amp; Coloured Webbing</p>
+</div>
+<!-- Hero Image inside Drawer -->
+<div class="w-full aspect-[16/9] bg-surface-container rounded-sm overflow-hidden border border-[#E5E2DE]">
+<img alt="Technical drawing specification view of assembly" class="w-full h-full object-cover" id="modalHeroImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArl_0XClCSvtTzaeB_otiglOwpi8_mtfT_HHWrCruN2ZI4FE1UlSBBCZd_4UZa4K6C_Gxz61tK9docDjOE2KalwddD8hxl_-q7kpmHYjFIGuFh0CK9FY1yBsMQA_EIwSvIkhSZx68Sr6PMPDNtUTmWJX1tuZ-LnqpTP0S_g8NLjHy2TLhp62gUbBAqFkD6OFzVFyp9-gPuy7a6JDIcZQeM6AjY3q0MidaAX-k191w3IIdLjf3xMA">
+</div>
+<!-- Tab Selection Buttons -->
+<div class="flex flex-wrap gap-2 border-b border-[#E5E2DE] pb-4">
+<button class="px-4 py-2 font-mono text-xs uppercase font-semibold rounded-sm bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" id="tabBtnConcept" onclick="switchModalTab('concept')">
+            01. CONCEPT &amp; BEHAVIOUR
+          </button>
+<button class="px-4 py-2 font-mono text-xs uppercase font-bold rounded-sm bg-secondary-container text-white transition-colors" id="tabBtnMaterials" onclick="switchModalTab('materials')">
+            02. MATERIAL SPECS
+          </button>
+<button class="px-4 py-2 font-mono text-xs uppercase font-semibold rounded-sm bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" id="tabBtnDna" onclick="switchModalTab('dna')">
+            03. DNA PRINCIPLES
+          </button>
+</div>
+<!-- Tab Contents -->
+<div class="bg-surface-container-low p-6 rounded-sm border border-[#E5E2DE] flex flex-col gap-2 hidden" id="tabContentConcept">
+<span class="font-mono text-xs text-secondary-container uppercase font-bold tracking-wider">RESEARCH THESIS</span>
+<p class="font-body text-base text-on-surface leading-relaxed" id="modalConceptText">A luminous object that treats natural material elasticity as the primary fixture geometry. Bent rattan strips are held under natural spring tension by cobalt blue and cherry red webbing loops, allowing light to project delicate linear shadow grids onto architectural planes.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-sm border border-[#E5E2DE] flex flex-col gap-2" id="tabContentMaterials">
+<span class="font-mono text-xs text-primary-container uppercase font-bold tracking-wider">INDUSTRIAL SPECIFICATION</span>
+<p class="font-body text-base text-on-surface leading-relaxed" id="modalMaterialsText">18mm FSC-certified Baltic birch cross-laminated aircraft plywood.&nbsp; Precision-dyed industrial webbing in custom Pantone vermilion and cobalt. Warm 2700K integrated LED core with micro-prismatic acrylic diffuser.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-sm border border-[#E5E2DE] flex flex-col gap-2 hidden" id="tabContentDna">
+<span class="font-mono text-xs text-tertiary uppercase font-bold tracking-wider">CORE APPLICATION</span>
+<p class="font-body text-base text-on-surface leading-relaxed" id="modalDnaText">Direct application of 'Material Before Decoration' and 'Make Contrast Do the Work'. The decorative shadow is not added ornament, but the direct functional consequence of the structural cage.</p>
+</div>
+</div>
+<!-- Footer -->
+<div class="pt-4 border-t border-[#E5E2DE] flex items-center justify-between font-mono text-xs text-on-surface-variant">
+<span>ARCHIVE REF: DNA-2024-EX</span>
+<button class="text-secondary-container font-bold uppercase hover:underline" onclick="closeProjectModal()">
+          CLOSE SPECIFICATION ×
+        </button>
+</div>
+</div>
+</div>
+<!-- SECTION 07: CLOSING MANIFESTO & SIGN-OFF -->
+<section class="w-full bg-surface-container-low text-on-surface px-6 md:px-12 lg:px-16 py-28 flex flex-col gap-16 relative overflow-hidden border-t border-[#E5E2DE]" id="closing">
+<div class="max-w-7xl mx-auto w-full flex flex-col gap-12">
+<div class="flex flex-col gap-6 max-w-5xl reveal-elem is-visible">
+<div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-secondary-container font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>EPILOGUE &amp; DIRECTION</span>
+</div>
+<h2 class="font-headline text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.95] tracking-tight text-on-surface">
+          BEYOND WHAT MATERIALS ARE, <br>
+<span class="text-secondary-container">INTO WHAT THEY CAN BECOME.</span>
+</h2>
+<p class="font-body text-xl text-on-surface-variant max-w-2xl pt-2 leading-relaxed font-normal">
+          I see design as an ongoing exploration of possibilities. By understanding materials, questioning conventional applications, and making construction visible, I aim to create objects through the way they are made.
+        </p>
+</div>
+<!-- Studio Signature & Interaction Bar -->
+<div class="pt-10 border-t border-[#E5E2DE] flex flex-col md:flex-row justify-between items-start md:items-end gap-8 reveal-elem delay-200 is-visible">
+<div class="flex flex-col gap-2 font-mono text-xs text-on-surface-variant">
+
+<span>ALL DESIGNS &amp; PROTOTYPES COPYRIGHT © 2024–2025.</span>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<a class="px-6 py-3.5 bg-white hover:bg-surface-container-high text-on-surface font-mono text-xs uppercase tracking-wider rounded-sm transition-all flex items-center gap-2.5 border border-[#E5E2DE] shadow-sm hover:shadow" href="#intro">
+<span>BACK TO TOP</span>
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- GALLERY FOOTER -->
+<footer class="w-full bg-[#141413] text-white/70 py-12 px-6 md:px-12 lg:px-16 border-t border-white/10 font-mono text-xs">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 bg-secondary-container rounded-sm inline-block"></span>
+<span class="uppercase tracking-[0.2em] font-bold text-white">Bion STUDIO</span>
+</div>
+<div class="flex flex-wrap gap-8 uppercase tracking-widest text-[11px] text-white/50"><a class="hover:text-white transition-colors" href="#intro">INTRODUCTION</a>
+<a class="hover:text-white transition-colors" href="#philosophy">PHILOSOPHY</a>
+<a class="hover:text-white transition-colors" href="#principles">PRINCIPLES</a>
+<a class="hover:text-white transition-colors" href="#syntax">SYNTAX</a>
+<a class="hover:text-white transition-colors" href="#works">WORKS</a>
+<a class="hover:text-white transition-colors" href="mailto:studio@designdna.eu">CONTACT</a></div>
+
+<script>
+function toggleProjectDrawer(projectId) {
+  const map = { p1: 'drawer-project-1', p2: 'drawer-project-2', p3: 'drawer-project-3' };
+  const drawer = document.getElementById(map[projectId]);
+  if (drawer) {
+    drawer.open = !drawer.open;
+    if (drawer.open) {
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const subnavLinks = document.querySelectorAll('.subnav-link');
+
+  function updateActiveNav() {
+    let current = '';
+    const scrollPos = window.scrollY + 160;
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      if (scrollPos >= top && scrollPos < top + height) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    if (current) {
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href').replace('#', '');
+        if (href === current || (current === 'philosophy' && href === 'dna')) {
+          link.classList.add('text-secondary-container', 'font-bold');
+          link.classList.remove('text-on-surface-variant');
+        } else {
+          link.classList.remove('text-secondary-container', 'font-bold');
+          link.classList.add('text-on-surface-variant');
+        }
+      });
+
+      subnavLinks.forEach(link => {
+        const href = link.getAttribute('href').replace('#', '');
+        if (href === current) {
+          link.classList.add('text-secondary-container', 'font-bold');
+          link.classList.remove('text-on-surface-variant');
+        } else {
+          link.classList.remove('text-secondary-container', 'font-bold');
+          link.classList.add('text-on-surface-variant');
+        }
+      });
+    }
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+});
+</script></div>
+</footer>
+<!-- SCRIPT FOR DYNAMIC PROJECT MODAL & INTERSECTION OBSERVER REVEALS -->
+<script>
+  // Project Database
+  const projectDatabase = {
+    p1: {
+      metaCode: "SPEC. 01 // MODULAR TERRAZZO",
+      category: "Product Design / Jewelry Organization",
+      title: "STORAGE AS A DISPLAY",
+      subtitle: "Material: Cast Terrazzo with Basalt Aggregate",
+      concept: "A modular organization landscape where the weight and monolithic presence of cast terrazzo forms an architectural plinth. Rather than hiding ornaments in velvet drawers, items are suspended on cantilevered brass pins, making daily jewelry part of a still-life display.",
+      materials: "Cast resin-bound mineral terrazzo with polished basalt and terracotta fragments. Machined solid brass support dowels with matte brushed passivation. Modular interlocking geometry allows variable stackable footprints.",
+      dna: "Employs 'Structure Creates Character' and 'Control the Irregularity' by juxtaposing random stone fragmentation against razor-sharp geometric perimeter profiles."
+    },
+    p2: {
+      metaCode: "SPEC. 02 // REPETITION BENCH",
+      category: "Furniture Design / Seating Architecture",
+      title: "REPETITION INTO RHYTHM",
+      subtitle: "Materials: Molded Baltic Birch Plywood & Polypropylene Webbing",
+      concept: "Explores the transition of a singular 2D curve into a volumetric seating plane. By repeating identical CNC-cut U-profile birch elements, structural stability is achieved through rhythm, locked into tension via high-strength vermilion strapping.",
+      materials: "18mm FSC-certified Baltic birch cross-laminated aircraft plywood, clear matte PU finish. 50mm industrial woven polypropylene webbing with high tensile rating. Countersunk black oxide fasteners.",
+      dna: "Manifests 'Form Through Repetition' and 'Solid Meets Open'. The rhythm of light between wood fins keeps the substantial 180cm bench visually light and buoyant."
+    },
+    p3: {
+      metaCode: "SPEC. 03 // WEBBING LUMINAIRE",
+      category: "Lighting Design / Ambient System",
+      title: "STRUCTURE OF LIGHT",
+      subtitle: "Materials: Steamed Rattan Cane & Coloured Webbing",
+      concept: "A luminous object that treats natural material elasticity as the primary fixture geometry. Bent rattan strips are held under natural spring tension by cobalt blue and cherry red webbing loops, allowing light to project delicate linear shadow grids onto architectural planes.",
+      materials: "Hand-bent Indonesian core rattan cane (8mm diameter), untreated. Precision-dyed industrial webbing in custom Pantone vermilion and cobalt. Warm 2700K integrated LED core with micro-prismatic acrylic diffuser.",
+      dna: "Direct application of 'Material Before Decoration' and 'Make Contrast Do the Work'. The decorative shadow is not added ornament, but the direct functional consequence of the structural cage."
+    }
+  };
+
+  function openProjectModal(projectId) {
+    const data = projectDatabase[projectId];
+    if (!data) return;
+
+    document.getElementById('modalMetaCode').innerText = data.metaCode;
+    document.getElementById('modalCategory').innerText = data.category;
+    document.getElementById('modalTitle').innerText = data.title;
+    document.getElementById('modalSubtitle').innerText = data.subtitle;
+    document.getElementById('modalConceptText').innerText = data.concept;
+    document.getElementById('modalMaterialsText').innerText = data.materials;
+    document.getElementById('modalDnaText').innerText = data.dna;
+
+    switchModalTab('concept');
+
+    const modal = document.getElementById('projectModal');
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    const modal = document.getElementById('projectModal');
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function switchModalTab(tabName) {
+    const tabConcept = document.getElementById('tabContentConcept');
+    const tabMaterials = document.getElementById('tabContentMaterials');
+    const tabDna = document.getElementById('tabContentDna');
+
+    const btnConcept = document.getElementById('tabBtnConcept');
+    const btnMaterials = document.getElementById('tabBtnMaterials');
+    const btnDna = document.getElementById('tabBtnDna');
+
+    tabConcept.classList.add('hidden');
+    tabMaterials.classList.add('hidden');
+    tabDna.classList.add('hidden');
+
+    const inactiveClasses = 'px-4 py-2 font-mono text-xs uppercase font-semibold rounded-sm bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors';
+    const activeClasses = 'px-4 py-2 font-mono text-xs uppercase font-bold rounded-sm bg-secondary-container text-white transition-colors';
+
+    btnConcept.className = inactiveClasses;
+    btnMaterials.className = inactiveClasses;
+    btnDna.className = inactiveClasses;
+
+    if (tabName === 'concept') {
+      tabConcept.classList.remove('hidden');
+      btnConcept.className = activeClasses;
+    } else if (tabName === 'materials') {
+      tabMaterials.classList.remove('hidden');
+      btnMaterials.className = activeClasses;
+    } else if (tabName === 'dna') {
+      tabDna.classList.remove('hidden');
+      btnDna.className = activeClasses;
+    }
+  }
+
+  // Dismiss modal on backdrop click
+  document.getElementById('projectModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeProjectModal();
+    }
+  });
+
+  // Dismiss on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeProjectModal();
+    }
+  });
+
+  // IntersectionObserver for Subtle Viewport Reveals
+  document.addEventListener('DOMContentLoaded', () => {
+    const reveals = document.querySelectorAll('.reveal-elem');
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -40px 0px',
+      threshold: 0.12
+    });
+
+    reveals.forEach(el => observer.observe(el));
+  });
+</script>
+
+
+
+
+
+
+</body></html>
